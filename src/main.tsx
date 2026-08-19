@@ -1,0 +1,52 @@
+import { useEffect, useMemo, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Menu, Phone, Play, ShieldCheck, Sparkles, Star, X } from 'lucide-react';
+import './style.css';
+
+const photos = [
+  'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1520050206274-a1ae44613e6d?auto=format&fit=crop&w=1200&q=85',
+];
+const services = [
+  ['PPF защита кузова','Невидимый щит против сколов, царапин и городской среды.','от 8 900 000 сум'],
+  ['Керамическое покрытие','Глубокий глянец и гидрофобная защита на годы.','от 3 500 000 сум'],
+  ['Полировка кузова','Возвращаем лакокрасочному покрытию безупречность.','от 2 500 000 сум'],
+  ['Детейлинг-мойка','Тщательная ручная мойка для тех, кто замечает разницу.','от 450 000 сум'],
+  ['Химчистка салона','Чистота, которую видно и чувствуется в каждой детали.','от 1 800 000 сум'],
+  ['Тонировка','Точная посадка плёнки и премиальный уровень приватности.','от 1 400 000 сум'],
+  ['Защита дисков','Керамика для колёс: меньше грязи, больше блеска.','от 1 200 000 сум'],
+  ['Защита стекол','Уверенная видимость в дождь и простой уход за стеклом.','от 600 000 сум'],
+];
+const works = [
+  ['BMW M4','PPF',0],['Mercedes-AMG GT','Керамика',1],['Porsche 911','Полировка',2],['Toyota Land Cruiser','Салон',3],['Range Rover','PPF',4],['Lexus LX','Керамика',5],['BMW M4 Competition','Полировка',6],['Porsche Taycan','PPF',7],['Mercedes S63','Салон',8],['Range Rover Sport','Керамика',9],
+];
+function App(){
+ const [menu,setMenu]=useState(false),[modal,setModal]=useState(false),[sent,setSent]=useState(false),[filter,setFilter]=useState('Все'),[lightbox,setLightbox]=useState<number|null>(null),[before,setBefore]=useState(49);
+ useEffect(()=>{const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')), {threshold:.12});document.querySelectorAll('.reveal').forEach(x=>obs.observe(x));return()=>obs.disconnect()},[]);
+ const visible=useMemo(()=>works.filter(w=>filter==='Все'||w[1]===filter),[filter]);
+ const openForm=()=>{setSent(false);setModal(true)};
+ return <><header><a className="brand" href="#top"><i/>VOLT <span>DETAILING</span></a><nav className={menu?'open':''}>{['Главная','Услуги','Работы','О студии','Контакты'].map((x,i)=><a onClick={()=>setMenu(false)} href={['#top','#services','#works','#about','#contacts'][i]} key={x}>{x}</a>)}<button className="nav-cta" onClick={openForm}>Записаться <ArrowRight size={15}/></button></nav><button className="mobile-menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></header>
+ <main id="top">
+ <section className="hero"><img src="/assets/volt-hero.png"/><div className="hero-shade"/><div className="hero-content"><p className="eyebrow">VOLT / TASHKENT</p><h1>СОХРАНЯЕМ<br/>СОСТОЯНИЕ<br/><em>ВАШЕГО АВТО.</em></h1><p className="lead">Профессиональный детейлинг, защитные покрытия и PPF в Ташкенте.</p><div className="buttons"><button className="button" onClick={openForm}>Записаться на детейлинг <ArrowRight size={17}/></button><a className="text-button" href="#works">Посмотреть работы <ArrowRight size={17}/></a></div></div><div className="hero-bottom"><span>SCROLL TO EXPLORE ↓</span><div className="facts"><b>500+<small>автомобилей</small></b><b>5<small>лет опыта</small></b><b>100%<small>внимание к деталям</small></b></div></div></section>
+ <section className="intro reveal"><p className="eyebrow">01 / ПОДХОД</p><h2>НЕ ПРОСТО УХОД.<br/><em>НОВЫЙ СТАНДАРТ.</em></h2><p>Мы работаем с автомобилями так, как если бы они были нашими. Точно, аккуратно, без компромиссов.</p><a href="#about" className="underlink">О студии <ArrowRight size={16}/></a></section>
+ <section id="services" className="section reveal"><div className="heading"><div><p className="eyebrow">02 / УСЛУГИ</p><h2>ЧТО МЫ<br/><em>ДЕЛАЕМ</em></h2></div><p>Комплексные решения для тех, кто привык выбирать лучшее.</p></div><div className="services">{services.map((s,i)=><article className="service" key={s[0]}><div className="service-image"><img src={photos[(i+2)%photos.length]}/><span>0{i+1}</span></div><h3>{s[0]}</h3><p>{s[1]}</p><div><b>{s[2]}</b><button onClick={openForm} aria-label="Подробнее"><ArrowRight size={18}/></button></div></article>)}</div></section>
+ <section className="before-section reveal"><div className="before-copy"><p className="eyebrow">03 / ДО И ПОСЛЕ</p><h2>РАЗНИЦА,<br/>КОТОРУЮ <em>ВИДНО.</em></h2><p>Корректная полировка возвращает кузову глубину цвета, чистоту отражений и тот самый «новый» вид.</p></div><div className="compare" style={{'--pos':before+'%'} as React.CSSProperties}><img src={photos[3]}/><div className="after"><img src={photos[2]}/></div><span className="label before-label">ДО</span><span className="label after-label">ПОСЛЕ</span><div className="slider-line"/><input type="range" min="4" max="96" value={before} onChange={e=>setBefore(+e.target.value)}/><div className="handle"><ChevronLeft/><ChevronRight/></div></div></section>
+ <section id="works" className="section works reveal"><div className="heading"><div><p className="eyebrow">04 / ПРОЕКТЫ</p><h2>НАШИ<br/><em>РАБОТЫ</em></h2></div><div className="filters">{['Все','PPF','Полировка','Керамика','Салон'].map(x=><button className={filter===x?'active':''} onClick={()=>setFilter(x)} key={x}>{x}</button>)}</div></div><div className="gallery">{visible.map(([name,type,idx])=><button className="work" key={name as string} onClick={()=>setLightbox(idx as number)}><img src={photos[idx as number]}/><span><small>{type as string}</small><b>{name as string}</b><i><ArrowRight size={17}/></i></span></button>)}</div></section>
+ <section id="about" className="why reveal"><div className="why-image"><img src={photos[7]}/><div className="float-card"><ShieldCheck size={25}/><b>Гарантия<br/>на покрытия</b></div></div><div><p className="eyebrow">05 / ПРЕИМУЩЕСТВА</p><h2>ПОЧЕМУ<br/><em>VOLT?</em></h2><div className="benefits">{['Профессиональное оборудование','Премиальные материалы','Опытные мастера','Работа по записи','Контроль качества','Гарантия на защитные покрытия'].map((x,i)=><p key={x}><span>0{i+1}</span>{x}<Check size={16}/></p>)}</div></div></section>
+ <section className="process reveal"><p className="eyebrow">06 / ПРОЦЕСС</p><h2>ВАШ АВТОМОБИЛЬ —<br/><em>ВЕРНЫЕ РУКИ.</em></h2><div className="timeline">{['Осмотр автомобиля','Подготовка','Детейлинг','Контроль качества'].map((x,i)=><div key={x}><b>0{i+1}</b><i/><h3>{x}</h3><p>{['Оценим состояние и подберём решение','Защитим каждый деликатный элемент','Выполним работу с точностью до микрона','Проверим результат перед выдачей'][i]}</p></div>)}</div></section>
+ <section className="reviews reveal"><div className="heading"><div><p className="eyebrow">07 / ОТЗЫВЫ</p><h2>НАМ<br/><em>ДОВЕРЯЮТ.</em></h2></div></div><div className="review-grid">{[['Тимур А.','Porsche 911 Carrera','«Результат превзошёл ожидания. Кузов выглядит глубже и чище, чем в день покупки.»'],['Сардор Р.','BMW M4 Competition','«Сервис, на который хочется вернуться. Всё спокойно, точно и на уровне.»'],['Алина К.','Range Rover Sport','«Бесконечно приятное отношение к деталям. Машину получила буквально новой.»']].map(r=><article key={r[0]}><div className="stars">★★★★★ <small>5.0</small></div><p>{r[2]}</p><b>{r[0]} <small>{r[1]}</small></b></article>)}</div></section>
+ <section className="cta reveal"><img src={photos[1]}/><div><p className="eyebrow">VOLT DETAILING / TASHKENT</p><h2>ВАШ АВТО<br/>ЗАСЛУЖИВАЕТ<br/><em>БОЛЬШЕ.</em></h2><p>Оставьте заявку и получите консультацию по уходу и защите автомобиля.</p><button className="button" onClick={openForm}>Получить консультацию <ArrowRight size={17}/></button></div></section>
+ <section id="contacts" className="contacts reveal"><div><p className="eyebrow">08 / КОНТАКТЫ</p><h2>ЗАЕЗЖАЙТЕ<br/><em>В ГОСТИ.</em></h2><div className="contact-list"><a href="tel:+998901234567"><Phone/> +998 90 123 45 67</a><a href="https://t.me/voltdetailing" target="_blank">TELEGRAM / @voltdetailing</a><a href="https://instagram.com/voltdetailing" target="_blank">INSTAGRAM / @voltdetailing</a><p>Ташкент, Мирзо-Улугбекский район<br/>Пн–Сб: 09:00 — 20:00</p></div></div><a className="map" target="_blank" href="https://maps.google.com/?q=Tashkent"><span>ТАШКЕНТ<br/><b>VOLT</b></span><i/></a></section>
+ </main><footer><a className="brand" href="#top"><i/>VOLT <span>DETAILING</span></a><p>© 2026 VOLT DETAILING.</p><div><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></div></footer>
+ {modal&&<div className="modal"><button className="modal-close" onClick={()=>setModal(false)}><X/></button>{sent?<div className="success"><Sparkles/><h2>ЗАЯВКА<br/><em>ПРИНЯТА.</em></h2><p>Мы свяжемся с вами в ближайшее время.</p><button className="button" onClick={()=>setModal(false)}>Отлично</button></div>:<form onSubmit={e=>{e.preventDefault();setSent(true)}}><p className="eyebrow">VOLT / ЗАПИСЬ</p><h2>ЗАПИСАТЬСЯ<br/><em>В СТУДИЮ.</em></h2><input required placeholder="Ваше имя"/><input required placeholder="Телефон" type="tel"/><select defaultValue=""><option value="" disabled>Выберите услугу</option>{services.map(s=><option key={s[0]}>{s[0]}</option>)}</select><input type="date" required/><textarea placeholder="Комментарий (необязательно)"/><button className="button">Отправить заявку <ArrowRight size={17}/></button></form>}</div>}
+ {lightbox!==null&&<div className="lightbox" onClick={()=>setLightbox(null)}><button><X/></button><img src={photos[lightbox]}/><p>{works.find(x=>x[2]===lightbox)?.[0]} · {works.find(x=>x[2]===lightbox)?.[1]}</p></div>}
+ </>}
+createRoot(document.getElementById('root')!).render(<App/>);
